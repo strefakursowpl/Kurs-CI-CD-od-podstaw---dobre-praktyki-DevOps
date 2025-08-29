@@ -1,0 +1,20 @@
+#Common role ( will be run as a dependency of nginx role) 
+#that will create devops group (group module: name, present) and admin user with ssh key generation - 
+#2048 (user module: name, group, generate_ssh_key, ssh_key_bits, ssh_key_file)
+- name: Create group devops
+  ansible.builtin.group:
+    name: devops
+    state: present
+  become: yes
+
+- name: Add user admin.
+  user:
+    name: admin
+    shell: "/bin/bash"
+    groups: sudo, devops
+    append: yes
+    state: present
+    generate_ssh_key: yes
+    ssh_key_type: rsa
+    ssh_key_bits: 2048
+  become: yes

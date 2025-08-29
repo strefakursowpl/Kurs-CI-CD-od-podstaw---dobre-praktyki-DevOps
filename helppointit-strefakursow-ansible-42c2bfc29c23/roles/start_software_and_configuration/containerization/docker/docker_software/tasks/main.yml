@@ -1,0 +1,57 @@
+--- # tasks file for docker_software
+
+- name: DOCKER - Test if docker is installed.
+  command: docker
+  register: result
+  ignore_errors: yes
+
+- name: UBUNTU and DEBIAN DOCKER - Install package dependency for Debian distro.
+  apt:
+    name: "{{ dependency_packages }}"
+    state: present
+  when: (ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu') and (result.rc != 0)
+  become: yes
+
+- name: DEBIAN DOCKER - Add Docker’s official GPG key Debian distro.
+  shell: |
+    curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+  when: (ansible_distribution == 'Debian') and (result.rc != 0)
+
+- name: check if rules file exists
+  stat: 
+    path: /etc/apt/keyrings/docker.gpg
+  register: gpg_file
+  when: (ansible_distribution == 'Ubuntu') and (result.rc != 0)
+
+- name: UBUNTU DOCKER - Add Docker’s official GPG key Ubuntu distro.
+  shell: |
+    sudo mkdir -p /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+  when: ((ansible_distribution == 'Ubuntu') and (gpg_file.stat.exists == false)) and (result.rc != 0)
+
+- name: DEBIAN DOCKER - Add stable repo Debian distro.
+  shell: |
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+  when: (ansible_distribution == 'Debian') and (result.rc != 0)
+  become: yes
+
+- name: UBUNTU DOCKER - Add stable repo Ubuntu distro.
+  shell: |
+    echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu focal stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+    apt update
+  when: (ansible_distribution == 'Ubuntu') and (result.rc != 0)
+  become: yes
+
+- name: UBUNTU and DEBIAN DOCKER - Update Debian/Ubuntu distro.
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  when: (ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu') and (result.rc != 0) 
+  become: yes
+
+- name: UBUNTU and DEBIAN DOCKER - Install docker Debian/Ubuntu distro.
+  apt:
+    name: "{{ docker_packages }}"
+    state: present
+  when: (ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu') and (result.rc != 0)
+  become: yes

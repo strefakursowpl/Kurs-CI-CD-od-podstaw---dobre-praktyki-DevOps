@@ -1,0 +1,6 @@
+- name: LAB03
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: dolhs/lab03/nginx }

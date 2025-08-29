@@ -1,0 +1,15 @@
+--- # tasks file for docker_compose
+- name: DOCKER-COMPOSE - Install package dependency for Debian distro.
+  apt:
+    name: "{{ dependency_packages }}"
+    state: present
+  when: ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu'
+  become: yes
+
+- name: DOCKER-COMPOSE - Install docker compose package
+  pip: 
+    name: docker-compose
+    executable: pip3
+  when: ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu'
+  become: yes
+

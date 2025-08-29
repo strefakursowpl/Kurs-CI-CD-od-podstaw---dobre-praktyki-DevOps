@@ -1,0 +1,52 @@
+--- # tasks file for defaults_users
+
+- name: DEFAULT USERS - Create defaults users for Ubuntu or Debian - list in defaults folder.
+  user:
+    name: "{{ item }}"
+    shell: "/bin/bash"
+    groups: sudo
+    append: yes
+    state: present
+  with_items: "{{ defaults_users }}"
+  become: yes
+  when: ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu'
+
+- name: DEFAULT USERS - Create defaults users for XCP-ng - list in defaults folder.
+  user:
+    name: "{{ item }}"
+    shell: "/bin/bash"
+    groups: wheel
+    append: yes
+    state: present
+  with_items: "{{ defaults_users }}"
+  become: yes
+  when: ansible_distribution == 'XCP-ng'
+
+- name: DEFAULT USERS - Add public ssh key for user piotrkoska - list keys in files folder.
+  authorized_key:
+    user: "user"
+    state: present
+    key: "{{ lookup('file',item) }}"
+  with_fileglob:
+    - public_keys/*.pub
+  become: yes
+
+- name: DEFAULT USERS - Add user in sudo group without password for Debian or Ubuntu.
+  lineinfile:
+    path: /etc/sudoers
+    state: present
+    regexp: '^%sudo'
+    line: '%sudo ALL=(ALL) NOPASSWD: ALL'
+    validate: 'visudo -cf %s'
+  become: yes
+  when: ansible_distribution == 'Debian' or ansible_distribution == 'Ubuntu'
+
+- name: DEFAULT USERS - Add user in sudo group without password for XCP-ng.
+  lineinfile:
+    path: /etc/sudoers
+    state: present
+    regexp: '^%wheel'
+    line: '%wheel ALL=(ALL) NOPASSWD: ALL'
+    validate: 'visudo -cf %s'
+  become: yes
+  when: ansible_distribution == 'XCP-ng'

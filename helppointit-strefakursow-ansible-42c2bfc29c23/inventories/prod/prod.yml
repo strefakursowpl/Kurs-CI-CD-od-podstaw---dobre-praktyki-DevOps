@@ -1,0 +1,7 @@
+  servers:
+    children:
+      digitalocean:
+        hosts:
+          www-digitalocean-strafa:
+            ansible_host: 164.92.173.181
+            ansible_ssh_private_key_file: /home/windows/.ssh/wsl

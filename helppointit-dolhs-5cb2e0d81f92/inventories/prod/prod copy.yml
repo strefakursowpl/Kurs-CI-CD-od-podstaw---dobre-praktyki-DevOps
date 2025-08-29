@@ -1,0 +1,12 @@
+servers:
+   children:
+     digitalocean:
+       hosts:
+         client-digitalocean:
+           ansible_host: 164.92.205.84
+           ansible_ssh_private_key_file: /home/windows/.ssh/wsl
+           ansible_python_interpreter: "/usr/bin/python3"
+     lokalnie:
+       hosts:
+         mojkomputer:
+           ansible_connection: local

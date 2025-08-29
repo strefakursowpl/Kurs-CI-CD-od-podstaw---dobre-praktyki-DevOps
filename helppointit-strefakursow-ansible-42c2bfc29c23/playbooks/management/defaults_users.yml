@@ -1,0 +1,8 @@
+--- # defaults_users.yml playbook
+
+- name: ADD DEFAULTS USERS
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: management_users/defaults_users }

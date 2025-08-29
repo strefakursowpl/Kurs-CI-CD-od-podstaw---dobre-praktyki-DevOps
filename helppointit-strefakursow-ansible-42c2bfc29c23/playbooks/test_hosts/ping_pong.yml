@@ -1,0 +1,7 @@
+--- # ping_pong.yml playbook
+
+- name: PING-PONG TEST HOST
+  hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: test }

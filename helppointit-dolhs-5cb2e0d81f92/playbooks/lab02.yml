@@ -1,0 +1,7 @@
+- name: LAB02
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: dolhs/lab02/01 }
+    - { role: dolhs/lab02/02 }

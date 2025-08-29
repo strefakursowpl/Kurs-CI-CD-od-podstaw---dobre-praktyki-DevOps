@@ -1,0 +1,6 @@
+- name: INSTALL SOFTWARE
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: start_software_and_configuration/start_package }

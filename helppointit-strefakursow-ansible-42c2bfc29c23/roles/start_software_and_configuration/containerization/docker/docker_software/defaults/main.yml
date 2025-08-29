@@ -1,0 +1,15 @@
+--- # defaults file for docker_software
+
+dependency_packages:
+  - curl
+  - ca-certificates 
+  - curl 
+  - gnupg 
+  - lsb-release
+
+docker_packages:
+  - docker-ce 
+  - docker-ce-cli 
+  - containerd.io
+  - docker-compose-plugin
+  

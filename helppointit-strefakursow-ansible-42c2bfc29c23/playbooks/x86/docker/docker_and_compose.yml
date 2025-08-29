@@ -1,0 +1,9 @@
+--- # defaults_users.yml playbook
+
+- name: INSTALL DOCKER AND DOCKER COMPOSE.
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: start_software_and_configuration/containerization/docker/docker_software }
+    - { role: start_software_and_configuration/containerization/docker/docker_compose }

@@ -1,0 +1,4 @@
+--- # defaults file for defaults_users
+
+defaults_users:
+  - user # moj user

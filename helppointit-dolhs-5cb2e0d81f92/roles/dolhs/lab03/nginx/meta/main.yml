@@ -1,0 +1,2 @@
+dependencies:
+  - role: dolhs/lab03/common

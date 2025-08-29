@@ -1,0 +1,6 @@
+- name: Create Droplet
+  hosts: localhost
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: digitalocean/create }

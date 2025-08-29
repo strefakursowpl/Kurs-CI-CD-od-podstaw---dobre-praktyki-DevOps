@@ -1,0 +1,8 @@
+- name: NGINX install
+  include_tasks: install.yml
+
+- name: NGINX service
+  include_tasks: services.yml
+
+- name: NGINX configure
+  include_tasks: configure.yml

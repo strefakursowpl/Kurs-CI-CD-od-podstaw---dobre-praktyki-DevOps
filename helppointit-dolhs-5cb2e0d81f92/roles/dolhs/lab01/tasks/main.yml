@@ -1,0 +1,23 @@
+# Remote Server
+- name: Copy file to server
+  copy:
+    src: ~/done
+    dest: ~/done
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: '0644'
+
+- name: Change line no to yes
+  lineinfile:
+    path: ~/done
+    regexp: 'no'
+    line: 'yes'
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: '0644'
+
+- name: Fetch new file to controller
+  fetch: 
+    src: ~/done
+    dest: ~/download/
+    flat: yes

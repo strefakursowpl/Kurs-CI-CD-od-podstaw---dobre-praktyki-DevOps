@@ -1,0 +1,11 @@
+servers:
+  children:
+    digitalocean:
+      hosts:
+        client-digitalocean:
+          ansible_host: 207.154.214.131
+          ansible_ssh_private_key_file: /home/windows/.ssh/wsl
+    lokalnie:
+      hosts:
+        mojkomputer:
+          ansible_connection: local

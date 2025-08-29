@@ -1,0 +1,6 @@
+- name: START WWW
+  hosts: "all"
+  #hosts: "{{ koska_hosts }}"
+
+  roles:
+    - { role: digitalocean/www }

@@ -1,0 +1,6 @@
+- name: UPDATE SYSTEM AND PACKAGE
+  hosts: "{{ koska_hosts }}"
+  serial: 1
+
+  roles:
+    - { role: update_hosts }

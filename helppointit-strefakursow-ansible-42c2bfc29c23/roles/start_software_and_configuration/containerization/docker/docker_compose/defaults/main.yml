@@ -1,0 +1,8 @@
+--- # defaults file for docker_compose
+
+dependency_packages:
+  - libffi-dev 
+  - libssl-dev
+  - python3
+  - python3-pip
+  - python3-dev

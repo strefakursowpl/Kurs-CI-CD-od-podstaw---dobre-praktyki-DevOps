@@ -1,0 +1,12 @@
+- name: SOFTWARE - Update all package list if the last one is more than 3600 seconds ago.
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  become: yes
+
+- name: Install software
+  apt:
+    name:
+      - nginx
+    state: present
+  become: yes

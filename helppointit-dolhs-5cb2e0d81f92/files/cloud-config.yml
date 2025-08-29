@@ -1,0 +1,15 @@
+#cloud-config
+users:
+  - name: windows
+    ssh-authorized-keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMfRYp6CPjQSn4L2Z2mfVJu3q6aABs97ocTFxeaeanwW dolhs
+    groups: sudo
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    shell: /bin/bash
+packages:
+  - python3
+  - iperf
+  - python3-pip
+  - python3-docker
+runcmd:
+  - [pip install docker]

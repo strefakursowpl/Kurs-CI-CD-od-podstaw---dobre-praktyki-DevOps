@@ -1,0 +1,17 @@
+- name: Copy www folder
+  copy:
+    src: ExampleSite/
+    dest: /home/user/site-content/
+#    forec: yes
+
+- name: Create www container
+  docker_container:
+    name: www-example
+    image: nginx
+    state: started
+    recreate: true
+    ports:
+     - '80:80'
+    volumes:
+     - "/home/user/site-content:/usr/share/nginx/html"
+  become: yes
